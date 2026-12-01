@@ -1,0 +1,107 @@
+<!-- Pantalla de ENTRENAMIENTO: muestra el enunciado, el esquema de tablas, el editor SQL, la evaluación y las pestañas de animación y chat. -->
+<section class="challenge">
+  @if (training.loading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @if (error()) {
+    <div class="alert">{{ error() }}</div>
+  }
+
+  @if (training.exercise(); as exercise) {
+    <header class="page-heading">
+      <div>
+        <h1>{{ exercise.title }}</h1>
+        <p>{{ engineName(exercise.engineId) }} · {{ topicName(exercise.topicId) }} · {{ difficultyName(exercise.difficultyId) }}</p>
+      </div>
+      <button mat-stroked-button (click)="next()">
+        <mat-icon>refresh</mat-icon> Otra consulta
+      </button>
+    </header>
+
+    <div class="grid">
+      <div class="left-column">
+        <mat-card class="panel statement">
+          <h2>Enunciado</h2>
+          <p>{{ exercise.statement }}</p>
+        </mat-card>
+
+        <mat-card class="panel">
+          <h2>Esquema de tablas</h2>
+          @for (table of exercise.schema; track table.table) {
+            <h3>{{ table.table }}</h3>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    @for (column of table.columns; track column) {
+                      <th>{{ column }}</th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of table.rows; track $index) {
+                    <tr>
+                      @for (column of table.columns; track column) {
+                        <td>{{ row[column] }}</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </mat-card>
+
+        <mat-card class="panel editor">
+          <h2>Tu consulta SQL</h2>
+          <textarea rows="6" spellcheck="false" placeholder="SELECT ..." [value]="sql()" (input)="onSqlInput($event)"></textarea>
+          <div class="editor-actions">
+            <span class="hint">Pista: {{ exercise.hints[0] }}</span>
+            <button mat-flat-button color="primary" [disabled]="submitting() || !sql().trim()" (click)="submit()">
+              <mat-icon>check_circle</mat-icon>
+              {{ submitting() ? 'Evaluando…' : 'Comprobar solución' }}
+            </button>
+          </div>
+        </mat-card>
+
+        @if (feedback(); as result) {
+          <mat-card class="panel feedback" [class.success]="result.correct">
+            <h2>
+              <mat-icon>{{ result.correct ? 'task_alt' : 'info' }}</mat-icon>
+              {{ result.correct ? '¡Correcto!' : 'Revisa tu consulta' }}
+              <span class="score">{{ result.score }}%</span>
+            </h2>
+            <p>{{ result.explanation }}</p>
+            <div class="checks">
+              @for (check of result.checks; track check.label) {
+                <div class="check">
+                  <mat-icon>{{ check.passed ? 'check' : 'close' }}</mat-icon>
+                  <span><strong>{{ check.label }}</strong> — {{ check.detail }}</span>
+                </div>
+              }
+            </div>
+            <h3>Solución esperada</h3>
+            <pre>{{ result.expectedSql }}</pre>
+          </mat-card>
+        }
+      </div>
+
+      <mat-card class="panel right-column">
+        <mat-tab-group>
+          <mat-tab label="Animación">
+            <app-animation-player [steps]="animations()" />
+          </mat-tab>
+          <mat-tab label="Chat con IA">
+            <app-chat-panel [exercise]="exercise" />
+          </mat-tab>
+        </mat-tab-group>
+      </mat-card>
+    </div>
+  } @else if (!training.loading()) {
+    <mat-card class="panel">
+      <p>No hay una consulta cargada.</p>
+      <button mat-flat-button color="primary" (click)="training.loadNext()">Cargar consulta</button>
+    </mat-card>
+  }
+</section>

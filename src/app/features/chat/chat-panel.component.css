@@ -1,0 +1,29 @@
+/* Panel de chat con el LLM. */
+
+.chat { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 420px; }
+
+/* Historial con scroll: flex: 1 ocupa el espacio libre hasta el composer. */
+.messages { flex: 1; min-height: 240px; max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 10px; background: #f7fafd; border: 1px solid #e2e8f0; border-radius: 14px; }
+
+/* Estado vacío, centrado con margin: auto. */
+.welcome { margin: auto; text-align: center; color: #708197; }
+.welcome mat-icon { font-size: 36px; width: 36px; height: 36px; color: #1a4b8c; }
+.welcome strong { display: block; color: #17324f; }
+.welcome p { margin: 6px 0 0; font-size: 13px; }
+
+/* Burbujas: .message.user las alinea a la derecha e invierte los radios.
+   white-space: pre-wrap conserva los saltos de línea del LLM. */
+.message { align-self: flex-start; max-width: 88%; }
+.message.user { align-self: flex-end; }
+.role { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 700; color: #1a4b8c; }
+.message.user .role { text-align: right; color: #607087; }
+.message p { margin: 0; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: white; border: 1px solid #dde6f1; white-space: pre-wrap; font-size: 14px; line-height: 1.5; }
+.message.user p { background: #1a4b8c; border-color: #1a4b8c; color: white; border-radius: 14px 14px 4px 14px; }
+
+/* Preguntas sugeridas y caja de escritura. :disabled baja la opacidad. */
+.suggestions { display: flex; flex-wrap: wrap; gap: 6px; }
+.suggestions button { padding: 6px 10px; border: 1px solid #d6e0ec; border-radius: 18px; background: white; color: #47617d; font-size: 12px; cursor: pointer; font-family: inherit; }
+.suggestions button:disabled { opacity: 0.5; }
+.composer textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 10px 12px; border: 1px solid #d6e0ec; border-radius: 12px; font: inherit; font-size: 14px; }
+.composer-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.mode-hint { margin-right: auto; font-size: 11px; color: #90a0b4; }

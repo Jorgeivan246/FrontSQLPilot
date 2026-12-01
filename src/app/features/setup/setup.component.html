@@ -1,0 +1,43 @@
+<!-- Pantalla de CONFIGURACIÓN: asistente por pasos para elegir motor, tema y dificultad antes de empezar a practicar. -->
+<section class="setup">
+  <header class="page-heading">
+    <h1>Configura tu práctica</h1>
+    <p>Elige qué quieres entrenar hoy. No hay un número fijo de consultas.</p>
+  </header>
+
+  <div class="progress">
+    @for (label of steps; track label; let i = $index) {
+      <div class="step" [class.active]="i === step()" [class.done]="i < step()">
+        <span class="step-number">{{ i < step() ? '✓' : i + 1 }}</span>
+        <span>{{ label }}</span>
+      </div>
+    }
+  </div>
+
+  <mat-card class="options-card">
+    <h2>{{ steps[step()] }}</h2>
+    <div class="options">
+      @for (option of options(); track option.id) {
+        <button type="button" class="option" [class.selected]="option.id === selectedId()" (click)="select(option.id)">
+          <span class="option-name">{{ option.name }}</span>
+          <span class="option-desc">{{ option.description }}</span>
+          @if (option.id === selectedId()) {
+            <mat-icon class="option-check">check_circle</mat-icon>
+          }
+        </button>
+      }
+    </div>
+
+    <footer class="wizard-actions">
+      <button mat-button [disabled]="step() === 0" (click)="back()">
+        <mat-icon>arrow_back</mat-icon> Atrás
+      </button>
+      <button mat-flat-button color="primary" (click)="next()">
+        {{ step() === steps.length - 1 ? 'Empezar a practicar' : 'Siguiente' }}
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </footer>
+  </mat-card>
+
+  <p class="summary"><mat-icon>flag</mat-icon> Selección actual: <strong>{{ summary() }}</strong></p>
+</section>

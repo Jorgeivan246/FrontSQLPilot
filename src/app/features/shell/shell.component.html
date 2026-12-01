@@ -1,0 +1,27 @@
+<!-- Estructura principal tras iniciar sesión: barra de navegación (Configurar/Practicar, ajustes y logout) y área para las pantallas hijas. -->
+<mat-toolbar class="topbar">
+  <div class="brand">
+    <span class="brand-mark">SQL</span>
+    <span class="brand-name">SqlPilot</span>
+  </div>
+
+  <nav class="nav">
+    <a mat-button routerLink="/app/setup" routerLinkActive="active">Configurar</a>
+    <a mat-button routerLink="/app/challenge" routerLinkActive="active">Practicar</a>
+  </nav>
+
+  <div class="actions">
+    <button mat-stroked-button (click)="openSettings()">
+      <mat-icon>tune</mat-icon>
+      <span class="action-label">Ajustes</span>
+    </button>
+    <span class="user">{{ auth.user()?.name }}</span>
+    <button mat-icon-button matTooltip="Cerrar sesión" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet />
+</main>

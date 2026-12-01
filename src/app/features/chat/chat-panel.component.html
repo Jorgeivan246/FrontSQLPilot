@@ -1,0 +1,37 @@
+<!-- Panel del copiloto IA dentro de la pantalla de entrenamiento: chat con sugerencias, streaming y detención de respuestas. -->
+<div class="chat">
+  <div #messages class="messages">
+    @if (chat.history().length === 0) {
+      <div class="welcome">
+        <mat-icon>smart_toy</mat-icon>
+        <strong>Pregúntale a SqlPilot</strong>
+        <p>Te ayudo a entender la consulta sin darte la respuesta directamente.</p>
+      </div>
+    }
+    @for (message of chat.history(); track $index) {
+      <div class="message" [class.user]="message.role === 'user'">
+        <span class="role">{{ message.role === 'user' ? 'Tú' : 'SqlPilot' }}</span>
+        <p>{{ message.content || 'Escribiendo…' }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="suggestions">
+    @for (suggestion of suggestions; track suggestion) {
+      <button type="button" [disabled]="chat.sending()" (click)="send(suggestion)">{{ suggestion }}</button>
+    }
+  </div>
+
+  <form class="composer" (ngSubmit)="send()">
+    <textarea rows="2" placeholder="Escribe tu pregunta…" [(ngModel)]="draft" name="message"></textarea>
+    <div class="composer-actions">
+      <span class="mode-hint">Streaming e historial configurables en Ajustes</span>
+      @if (chat.sending()) {
+        <button mat-button type="button" (click)="chat.stop()">Detener</button>
+      }
+      <button mat-flat-button color="primary" type="submit" [disabled]="chat.sending() || !draft.trim()">
+        <mat-icon>send</mat-icon> Enviar
+      </button>
+    </div>
+  </form>
+</div>

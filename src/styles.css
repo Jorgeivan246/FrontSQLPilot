@@ -1,0 +1,98 @@
+/* ==========================================================================
+   src/styles.css — ESTILOS GLOBALES (se cargan en angular.json DESPUÉS del
+   tema de Angular Material, así que pueden sobrescribirlo).
+
+   REGLA DE ORO: si el elemento está en un .html, su estilo va en el .css del
+   componente. Si lo crea D3 con JavaScript, su estilo va AQUÍ: Angular añade
+   un atributo _ngcontent a los elementos de la plantilla, pero no a los nodos
+   SVG creados en tiempo de ejecución.
+
+   Guía completa: docs/CSS.md
+   ========================================================================== */
+
+/* Reset mínimo: la app ocupa toda la altura de la ventana. */
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background: #f4f7fb; color: #17324f; }
+
+/* Tokens base. Los componentes actuales aún usan valores literales; usa
+   estas variables en código nuevo. --dur-* se emplean en las animaciones. */
+:root {
+  --ink: #17324f;      /* títulos y texto SVG principal */
+  --text: #34485f;     /* cuerpo y celdas */
+  --muted: #708197;    /* descripciones y pistas */
+  --primary: #1a4b8c;  /* botones activos, enlaces, resaltados */
+  --line: #e2e8f0;     /* bordes */
+  --surface: #fbfdff;  /* editor y lienzo */
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA DEL SVG (D3)
+   En SVG el color del texto se define con fill, NO con color. D3 asigna
+   estas clases con .attr('class', 'viz-label') en animation-player.component.ts.
+   ========================================================================== */
+.viz-label { font: 600 14px Roboto, sans-serif; fill: var(--ink); }             /* etiqueta de conjunto / tabla */
+.viz-value { font: 12px Roboto, sans-serif; fill: var(--text); }                /* valores dentro del conjunto */
+.viz-header { font: 600 12px Roboto, sans-serif; fill: #ffffff; }               /* cabecera de tabla (fondo azul) */
+.viz-cell { font: 13px Roboto, sans-serif; fill: var(--text); }                 /* celda de la tabla */
+.viz-cell.highlighted { font-weight: 700; fill: var(--primary); }               /* celda resaltada por highlightColumn */
+.viz-number { font: 700 14px Roboto, sans-serif; fill: #ffffff; }               /* número de orden dentro del círculo */
+.viz-clause { font: 600 15px Roboto, sans-serif; fill: var(--ink); }             /* nombre de la cláusula SQL */
+.viz-sql { font: 12px Consolas, monospace; fill: var(--primary); }              /* fragmento de SQL */
+.viz-note { font: 12px Roboto, sans-serif; fill: #607087; }                      /* explicación al lado del SQL */
+
+/* ==========================================================================
+   UTILIDADES DE ANIMACIÓN (CSS puro, válidas en HTML y en nodos SVG)
+
+   Uso en una plantilla:
+     <div class="panel anim-rise-in anim-delay-1">...</div>
+
+   Uso desde D3:
+     group.append('text').attr('class', 'viz-value anim-rise-in anim-delay-1')
+
+   render() borra y recrea el SVG en cada fotograma, por lo que la animación
+   se reinicia sola al cambiar de paso. Si reutilizas nodos, quita la clase,
+   fuerza un reflow y vuelve a ponerla.
+
+   PARA CREAR LA TUYA: escribe un @keyframes aquí y una clase .anim-mi-nombre
+   con la misma forma que las de abajo. Mantén los @keyframes en este archivo
+   global: los estilos de componente tienen límite de tamaño y no llegan al SVG.
+   ========================================================================== */
+@keyframes sp-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sp-pop-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes sp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* both = el elemento queda en el estado 'from' durante el retardo y en el
+   'to' al terminar; evita parpadeos al escalonar varias animaciones. */
+.anim-fade-in { animation: sp-fade-in var(--dur-base) ease-out both; }
+.anim-rise-in { animation: sp-rise-in var(--dur-base) ease-out both; }
+.anim-pop-in { animation: sp-pop-in var(--dur-base) ease-out both; }
+.anim-pulse { animation: sp-pulse var(--dur-slow) ease-in-out infinite; }
+
+/* En SVG, scale/translate necesitan el origen en el propio elemento;
+   sin esto las transformaciones se calculan desde el origen del viewBox. */
+.anim-fade-in, .anim-rise-in, .anim-pop-in, .anim-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Retardos para entrada escalonada (1, 2, 3). */
+.anim-delay-1 { animation-delay: 180ms; }
+.anim-delay-2 { animation-delay: 360ms; }
+.anim-delay-3 { animation-delay: 540ms; }
+
+/* Accesibilidad: respeta 'Preferir movimiento reducido' en animaciones CSS.
+   Las transiciones D3 son JavaScript y NO se ven afectadas; en el componente
+   comprueba window.matchMedia('(prefers-reduced-motion: reduce)').matches
+   y pon duration = 0 si hace falta. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

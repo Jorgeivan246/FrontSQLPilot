@@ -1,0 +1,6 @@
+/* Diálogo de ajustes (modo de chat, historial, datos mock, URL de API). */
+
+.settings { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
+.row { padding: 8px 0; }
+.hint { margin: 0 0 14px; font-size: 12px; color: #708197; }
+.full-width { width: 100%; }

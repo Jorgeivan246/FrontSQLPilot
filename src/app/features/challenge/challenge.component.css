@@ -1,0 +1,51 @@
+/* Pantalla de práctica: enunciado + editor a la izquierda, resultados a la
+   derecha. Angular encapsula estos selectores, por lo que 'table', 'textarea'
+   y similares solo afectan a ESTE componente, no al resto de la app. */
+
+.page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.page-heading h1 { margin: 0 0 4px; font-size: 26px; color: #17324f; }
+.page-heading p { margin: 0; color: #708197; font-size: 14px; }
+
+/* minmax(0, 1fr) evita que el contenido ancho (SQL/tablas) desborde la rejilla. */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 1fr); gap: 18px; align-items: start; }
+.left-column { display: flex; flex-direction: column; gap: 16px; }
+
+/* Paneles: enunciado, esquema, editor, feedback y animación. */
+.panel { padding: 20px; border-radius: 16px; }
+.panel h2 { margin: 0 0 12px; font-size: 18px; color: #17324f; display: flex; align-items: center; gap: 8px; }
+.panel h3 { margin: 14px 0 8px; font-size: 14px; color: #47617d; }
+.statement p { margin: 0; font-size: 15px; line-height: 1.6; color: #34485f; }
+
+/* Esquema de tablas: scroll horizontal para esquemas anchos. */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #eef4fc; color: #17324f; text-align: left; }
+th, td { padding: 8px 10px; border: 1px solid #e2e8f0; white-space: nowrap; }
+
+/* Editor SQL: fuente monoespacio; box-sizing incluye padding en el ancho. */
+textarea {
+  width: 100%; box-sizing: border-box; resize: vertical; padding: 14px; border: 1px solid #d6e0ec;
+  border-radius: 12px; background: #fbfdff; font-family: 'Cascadia Code', Consolas, monospace; font-size: 14px; line-height: 1.6;
+}
+.editor-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.hint { color: #708197; font-size: 12px; }
+
+/* Feedback: borde ámbar pendiente de corregir; .success lo vuelve verde. */
+.feedback { border-left: 4px solid #f0a500; }
+.feedback.success { border-left-color: #2e7d32; }
+.feedback p { color: #47617d; line-height: 1.5; }
+.score { margin-left: auto; font-size: 14px; color: #1a4b8c; }
+.checks { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: #47617d; }
+.check mat-icon { font-size: 18px; width: 18px; height: 18px; color: #2e7d32; }
+.feedback pre { margin: 0; padding: 12px; border-radius: 10px; background: #f2f6fb; overflow-x: auto; font-family: 'Cascadia Code', Consolas, monospace; font-size: 13px; }
+
+/* La columna derecha queda fija al hacer scroll (top: 84px = barra + margen). */
+.right-column { position: sticky; top: 84px; }
+.alert { padding: 12px 16px; margin-bottom: 14px; border-radius: 10px; background: #ffebee; color: #b71c1c; }
+
+/* En pantallas estrechas se apila todo y se desactiva el sticky. */
+@media (max-width: 1050px) {
+  .grid { grid-template-columns: 1fr; }
+  .right-column { position: static; }
+}

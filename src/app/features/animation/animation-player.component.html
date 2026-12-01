@@ -1,0 +1,45 @@
+<!-- Reproductor dentro de la pantalla de entrenamiento: visualiza paso a paso la ejecución de la consulta con controles de reproducción. -->
+<div class="player">
+  <div class="player-head">
+    <div>
+      <h3>Visualiza la consulta</h3>
+      <p>Elige cómo quieres entender la solución.</p>
+    </div>
+    <div class="type-selector">
+      @for (type of types; track type.id) {
+        <button type="button" class="type-button" [class.active]="type.id === selectedType()" (click)="selectType(type.id)">
+          <mat-icon>{{ type.icon }}</mat-icon>
+          {{ type.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (current(); as step) {
+    <div class="step-info">
+      <span class="badge">Paso {{ safeIndex() + 1 }} de {{ visibleSteps().length }}</span>
+      <strong>{{ step.title }}</strong>
+      <span class="description">{{ step.description }}</span>
+    </div>
+    <div class="step-dots">
+      @for (item of visibleSteps(); track $index; let i = $index) {
+        <button type="button" class="dot" [class.active]="i === safeIndex()" [attr.aria-label]="'Ir al paso ' + (i + 1)" (click)="goTo(i)"></button>
+      }
+    </div>
+    <div class="controls">
+      <button mat-icon-button aria-label="Paso anterior" [disabled]="safeIndex() === 0" (click)="move(-1)">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button mat-flat-button color="primary" (click)="togglePlay()">
+        <mat-icon>{{ playing() ? 'pause' : 'play_arrow' }}</mat-icon>
+        {{ playing() ? 'Pausar' : 'Reproducir' }}
+      </button>
+      <button mat-icon-button aria-label="Paso siguiente" [disabled]="safeIndex() >= visibleSteps().length - 1" (click)="move(1)">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  } @else {
+    <p class="empty">No hay animaciones disponibles para esta consulta.</p>
+  }
+  <div #canvas class="canvas" [class.hidden]="!current()"></div>
+</div>

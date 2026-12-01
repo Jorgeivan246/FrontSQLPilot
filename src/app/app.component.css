@@ -1,0 +1,4 @@
+/* Componente raíz: no necesita estilos propios.
+   El layout vive en features/shell/shell.component.css (barra + .content) y
+   el reset global en src/styles.css. No añadir reglas aquí sin necesidad:
+   como es el componente padre, afectaría a toda la aplicación. */

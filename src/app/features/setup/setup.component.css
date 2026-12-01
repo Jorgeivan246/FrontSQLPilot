@@ -1,0 +1,44 @@
+/* Asistente de configuración (motor / tema / dificultad). */
+
+.setup { max-width: 900px; margin: 0 auto; }
+.page-heading h1 { margin: 0 0 4px; font-size: 28px; color: #17324f; }
+.page-heading p { margin: 0 0 24px; color: #6b7c90; }
+
+/* Indicador de progreso: .step.active = paso actual, .step.done = completado. */
+.progress { display: flex; gap: 10px; margin-bottom: 18px; }
+.step {
+  display: flex; align-items: center; gap: 8px; flex: 1; padding: 10px 12px; border-radius: 12px;
+  background: #e9eef5; color: #71829a; font-size: 14px; font-weight: 500;
+}
+.step.active { background: #1a4b8c; color: white; }
+.step.done { background: #d9ead9; color: #2c6b36; }
+.step-number { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.7); font-weight: 700; }
+
+/* Rejilla de opciones: auto-fill crea columnas de al menos 210px sin media query. */
+.options-card { padding: 24px; border-radius: 18px; }
+.options-card h2 { margin: 0 0 16px; color: #17324f; }
+.options { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+
+/* Tarjeta seleccionable. transition es la animación CSS de este archivo:
+   suaviza borde, elevación y sombra. Para un efecto de entrada, usa en el
+   template una utilidad global: class="option anim-rise-in anim-delay-1". */
+.option {
+  position: relative; display: flex; flex-direction: column; gap: 6px; text-align: left;
+  padding: 18px; border: 2px solid #e2e8f0; border-radius: 14px; background: white;
+  cursor: pointer; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+.option:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(24, 58, 96, 0.1); }
+.option.selected { border-color: #1a4b8c; background: #f1f7ff; }
+.option-name { font-size: 16px; font-weight: 600; color: #17324f; }
+.option-desc { font-size: 13px; color: #708197; line-height: 1.4; }
+.option-check { position: absolute; top: 12px; right: 12px; color: #1a4b8c; }
+
+.wizard-actions { display: flex; justify-content: space-between; margin-top: 24px; }
+.summary { display: flex; align-items: center; gap: 8px; color: #5d6f85; font-size: 14px; }
+.summary mat-icon { font-size: 20px; width: 20px; height: 20px; }
+
+/* En móvil, los 3 pasos se apilan. */
+@media (max-width: 680px) {
+  .progress { flex-direction: column; }
+}

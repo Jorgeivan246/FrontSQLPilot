@@ -1,0 +1,38 @@
+/* Layout de la app: barra superior + contenedor de las rutas. */
+
+/* sticky mantiene la barra visible al hacer scroll; z-index: 10 la sitúa
+   por encima del contenido. */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: 24px; align-items: center;
+  background: #17324f; color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Marca: cuadrado azul claro con las iniciales. */
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  background: #4c9aff; color: #102a45; font-size: 13px; font-weight: 700;
+}
+.brand-name { font-size: 19px; font-weight: 700; letter-spacing: 0.3px; }
+
+/* Navegación: .active lo aplica routerLinkActive. */
+.nav { display: flex; gap: 4px; margin-left: 16px; }
+.nav a { color: #c9d8e8; }
+.nav a.active { color: white; background: rgba(255, 255, 255, 0.14); }
+
+/* margin-left: auto empuja las acciones al extremo derecho. */
+.actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.actions button { color: white; border-color: rgba(255, 255, 255, 0.4); }
+.user { font-size: 14px; color: #d7e4f2; }
+
+/* Ancho máximo del contenido de las páginas. */
+.content { max-width: 1440px; margin: 0 auto; padding: 24px; }
+
+/* Pantallas pequeñas: se conserva la navegación y se recortan textos. */
+@media (max-width: 800px) {
+  .action-label, .user { display: none; }
+  .nav { margin-left: 0; }
+  .content { padding: 14px; }
+}

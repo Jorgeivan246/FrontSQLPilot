@@ -1,0 +1,48 @@
+<!-- Pantalla de ACCESO: formulario de inicio de sesión o registro (en modo demo acepta cualquier correo/contraseña válidos). -->
+<div class="auth-page">
+  <mat-card class="auth-card">
+    <div class="brand">
+      <span class="brand-mark">SQL</span>
+      <span class="brand-name">SqlPilot</span>
+    </div>
+    <h1>{{ mode === 'login' ? 'Bienvenido de nuevo' : 'Crea tu cuenta' }}</h1>
+    <p class="subtitle">Practica SQL con pistas, animaciones y un copiloto de IA.</p>
+
+    <form (ngSubmit)="submit()" #authForm="ngForm">
+      @if (mode === 'register') {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre</mat-label>
+          <input matInput name="name" [(ngModel)]="name" required autocomplete="name">
+        </mat-form-field>
+      }
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput type="email" name="email" [(ngModel)]="email" required email autocomplete="email">
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" name="password" [(ngModel)]="password" required minlength="4" autocomplete="current-password">
+      </mat-form-field>
+
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+
+      <button mat-flat-button color="primary" class="full-width submit" type="submit" [disabled]="loading || authForm.invalid">
+        @if (loading) {
+          <mat-spinner diameter="18" />
+        } @else {
+          {{ mode === 'login' ? 'Iniciar sesión' : 'Registrarme' }}
+        }
+      </button>
+    </form>
+
+    <p class="switch">
+      {{ mode === 'login' ? '¿Aún no tienes cuenta?' : '¿Ya tienes cuenta?' }}
+      <a [routerLink]="mode === 'login' ? '/register' : '/login'">
+        {{ mode === 'login' ? 'Regístrate' : 'Inicia sesión' }}
+      </a>
+    </p>
+    <p class="demo-note">Modo demo: cualquier correo y contraseña válidos son aceptados.</p>
+  </mat-card>
+</div>

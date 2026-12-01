@@ -1,0 +1,28 @@
+<!-- Diálogo de AJUSTES: permite configurar el modo del chat, el historial, el uso de datos mock y la URL de la API. -->
+<h2 mat-dialog-title>Ajustes</h2>
+<mat-dialog-content class="settings">
+  <mat-slide-toggle [(ngModel)]="chatMode" class="row">
+    {{ chatMode === 'stream' ? 'Chat en streaming' : 'Chat en respuesta única' }}
+  </mat-slide-toggle>
+  <p class="hint">Actívalo para ver la respuesta token a token; desactívalo para probar una respuesta completa.</p>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Historial del chat</mat-label>
+    <mat-select [(ngModel)]="historyMode">
+      <mat-option value="memory">En memoria (se pierde al recargar)</mat-option>
+      <mat-option value="local">localStorage (persiste al recargar)</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-slide-toggle [(ngModel)]="useMockData" class="row">Usar datos mock</mat-slide-toggle>
+  <p class="hint">Si lo desactivas, la app llama al backend real con el contrato de la spec.</p>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>URL base de la API</mat-label>
+    <input matInput [(ngModel)]="apiBaseUrl" placeholder="http://localhost:8080/api/v1">
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="dialogRef.close()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="save()">Guardar</button>
+</mat-dialog-actions>
