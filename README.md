@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sqlpilot
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
@@ -62,3 +63,6 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+=======
+# FrontSQLPilot
+>>>>>>> 5c1ad0ee4239082e7551a0c4cbda8430ba55f33f
